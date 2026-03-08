@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+    <meta name="theme-color" content="#0a0005">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Allow telephone detection for the requested feature -->
+    <meta name="format-detection" content="telephone=yes">
+    <title>💌 8 наурыз! · Құттықтау</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Dancing+Script:wght@600&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ══ RESET ══ */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: none;
+            text-size-adjust: none
+        }
+
+        input,
+        button {
+            -webkit-appearance: none;
+            appearance: none
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+            overscroll-behavior: none;
+            background: #0a0005
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            isolation: isolate;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale
+        }
+
+        /* ══ CANVASES ══ */
+        #cv {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            will-change: contents
+        }
+
+        #iris {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 500;
+            display: none;
+            opacity: 0
+        }
+
+        /* ══ AMBIENT ORBS ══ */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            will-change: transform
+        }
+
+        .oa {
+            width: min(72vw, 480px);
+            height: min(72vw, 480px);
+            background: radial-gradient(circle, rgba(233, 30, 140, .15), transparent 68%);
+            top: -18%;
+            left: -12%;
+            animation: orbA 14s ease-in-out infinite
+        }
+
+        .ob {
+            width: min(58vw, 360px);
+            height: min(58vw, 360px);
+            background: radial-gradient(circle, rgba(212, 168, 85, .12), transparent 68%);
+            bottom: -12%;
+            right: -8%;
+            animation: orbA 19s ease-in-out infinite reverse
+        }
+
+        .oc {
+            width: min(46vw, 280px);
+            height: min(46vw, 280px);
+            background: radial-gradient(circle, rgba(249, 168, 212, .1), transparent 68%);
+            top: 28%;
+            right: 4%;
+            animation: orbA 12s ease-in-out infinite 3s
+        }
+
+        @keyframes orbA {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1)
+            }
+
+            33% {
+                transform: translate(18px, -22px) scale(1.05)
+            }
+
+            66% {
+                transform: translate(-12px, 14px) scale(.96)
+            }
+        }
+
+        /* ══ PROGRESS DOTS ══ */
+        #dots {
+            position: fixed;
+            bottom: calc(max(20px, env(safe-area-inset-bottom, 20px)) + 4px);
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 9px;
+            z-index: 200;
+            pointer-events: none
+        }
+
+        .nd {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .2);
+            transition: all .4s ease;
+            will-change: transform
+        }
+
+        .nd.a {
+            background: #f9a8d4;
+            transform: scale(1.5);
+            box-shadow: 0 0 9px rgba(249, 168, 212, .7)
+        }
+
+        .nd.d {
+            background: rgba(249, 168, 212, .4)
+        }
+
+        /* ══ BACK BTN ══ */
+        #back {
+            position: fixed;
+            top: calc(max(16px, env(safe-area-inset-top, 16px)) + 4px);
+            left: calc(max(16px, env(safe-area-inset-left, 16px)) + 4px);
+            z-index: 200;
+            font-family: 'Dancing Script', cursive;
+            font-size: .92rem;
+            color: rgba(249, 168, 212, .7);
+            background: rgba(10, 0, 5, .35);
+            border: 1px solid rgba(249, 168, 212, .2);
+            border-radius: 28px;
+            min-height: 44px;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            transition: opacity .4s, transform .3s;
+            opacity: 0;
+            pointer-events: none;
+            -webkit-user-select: none;
+            user-select: none;
+            touch-action: manipulation;
+        }
+
+        #back.v {
+            opacity: 1;
+            pointer-events: all
+        }
+
+        #back:active {
+            transform: translateX(-3px) scale(.96)
+        }
+
+        /* ══ SCENE SYSTEM ══ */
+        .sc {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding:
+                calc(max(20px, env(safe-area-inset-top, 20px)) + 52px) calc(max(16px, env(safe-area-inset-right, 16px)) + 16px) calc(max(52px, env(safe-area-inset-bottom, 52px)) + 20px) calc(max(16px, env(safe-area-inset-left, 16px)) + 16px);
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(16px) scale(1.03);
+            transition: opacity .55s cubic-bezier(.22, 1, .36, 1),
+                transform .55s cubic-bezier(.22, 1, .36, 1);
+            will-change: opacity, transform;
+            z-index: 1;
+        }
+
+        .sc.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: none;
+            z-index: 10;
+        }
+
+        .sc.exit {
+            opacity: 0;
+            transform: translateY(-14px) scale(.97);
+            pointer-events: none;
+            z-index: 9;
+            transition: opacity .4s ease, transform .4s ease;
+        }
+
+        /* ══ SCENE BACKGROUNDS ══ */
+        #s1 {
+            background: radial-gradient(ellipse 80% 62% at 50% 42%, #2d001e, #0a0005 65%)
+        }
+
+        #s2 {
+            background: radial-gradient(ellipse 78% 60% at 35% 54%, #200015, #070003 70%)
+        }
+
+        #s3 {
+            background: radial-gradient(ellipse 72% 56% at 64% 36%, #1c000c, #070003 65%)
+        }
+
+        #s4 {
+            background: radial-gradient(ellipse 80% 62% at 50% 50%, #260010, #0b0004 65%)
+        }
+
+        #s5 {
+            background: radial-gradient(ellipse 80% 60% at 50% 40%, #220010, #090004 70%)
+        }
+
+        #s6 {
+            background: linear-gradient(148deg, #fff5fa, #fce4ec 35%, #fffbf5 65%, #fde8f0);
+            overflow-y: auto;
+            overflow-x: hidden;
+            justify-content: flex-start;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+            scrollbar-width: none;
+        }
+
+        #s6::-webkit-scrollbar {
+            display: none
+        }
+
+        #s6::before,
+        #s6::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(60px);
+            animation: orbA 14s ease-in-out infinite;
+        }
+
+        #s6::before {
+            width: min(68vw, 400px);
+            height: min(68vw, 400px);
+            background: radial-gradient(circle, rgba(249, 168, 212, .28), transparent);
+            top: -8%;
+            left: -8%;
+        }
+
+        #s6::after {
+            width: min(55vw, 330px);
+            height: min(55vw, 330px);
+            background: radial-gradient(circle, rgba(240, 208, 128, .2), transparent);
+            bottom: -6%;
+            right: -6%;
+            animation-delay: -7s;
+        }
+
+        /* ══ CHILD ENTRANCE ══ */
+        .kid {
+            opacity: 0
+        }
+
+        .kid.entered {
+            animation: kidIn .6s cubic-bezier(.22, 1, .36, 1) both
+        }
+
+        @keyframes kidIn {
+            from {
+                opacity: 0;
+                transform: translateY(22px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        /* ══ TYPOGRAPHY ══ */
+        .td {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.18
+        }
+
+        .ts {
+            font-family: 'Dancing Script', cursive;
+            font-weight: 600;
+            line-height: 1.25
+        }
+
+        .tb {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            font-style: italic;
+            line-height: 1.85
+        }
+
+        .gold {
+            background: linear-gradient(135deg, #f9a8d4, #f0d080 44%, #f48fb1 78%, #f9a8d4);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 4s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to {
+                background-position: -200% center
+            }
+        }
+
+        .rose {
+            color: #f9a8d4
+        }
+
+        .dim {
+            color: rgba(255, 200, 220, .58)
+        }
+
+        /* ══ ENVELOPE ══ */
+        .env-shell {
+            opacity: 0;
+            margin-bottom: 20px;
+            transition: none
+        }
+
+        .env-shell.appeared {
+            animation: envAppear .8s .05s ease both
+        }
+
+        @keyframes envAppear {
+            from {
+                opacity: 0
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        .env-ring {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            padding: 14px;
+            filter: drop-shadow(0 0 30px rgba(233, 30, 140, .7));
+            transition: filter .25s;
+            animation: envDrift 3.4s ease-in-out infinite;
+            will-change: transform;
+            -webkit-user-select: none;
+            user-select: none;
+            touch-action: manipulation;
+        }
+
+        .env-ring:active {
+            filter: drop-shadow(0 0 50px rgba(233, 30, 140, 1)) !important
+        }
+
+        @keyframes envDrift {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(-2deg)
+            }
+
+            50% {
+                transform: translate(0, -18px) rotate(2.5deg)
+            }
+        }
+
+        .env-icon {
+            font-size: clamp(3.8rem, 15vw, 7.5rem);
+            display: block;
+            line-height: 1
+        }
+
+        .pr {
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(233, 30, 140, .32);
+            animation: prOut 2.5s ease-out infinite;
+        }
+
+        .pr:nth-child(2) {
+            animation-delay: .8s
+        }
+
+        .pr:nth-child(3) {
+            animation-delay: 1.6s
+        }
+
+        @keyframes prOut {
+            0% {
+                transform: scale(.85);
+                opacity: .85
+            }
+
+            100% {
+                transform: scale(1.75);
+                opacity: 0
+            }
+        }
+
+        .s1t {
+            font-size: clamp(1.9rem, 7.5vw, 3.8rem);
+            margin-bottom: 10px
+        }
+
+        .s1s {
+            font-size: clamp(.95rem, 3.5vw, 1.25rem);
+            margin-bottom: 22px
+        }
+
+        .s1d {
+            font-size: .88rem;
+            letter-spacing: 9px;
+            color: rgba(249, 168, 212, .3);
+            animation: dotsP 2.4s ease-in-out infinite;
+            margin-bottom: 24px
+        }
+
+        @keyframes dotsP {
+
+            0%,
+            100% {
+                opacity: .3
+            }
+
+            50% {
+                opacity: .85
+            }
+        }
+
+        /* ══ NAME INPUT ══ */
+        .name-input-container {
+            width: 100%;
+            max-width: 320px;
+            margin-bottom: 25px;
+        }
+
+        input#user-name {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 30px;
+            border: 1px solid rgba(249, 168, 212, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        input#user-name:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(249, 168, 212, 0.8);
+            box-shadow: 0 0 15px rgba(249, 168, 212, 0.2);
+        }
+
+        input#user-name::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* ══ S2-S5 ══ */
+        .oic {
+            font-size: clamp(2.6rem, 10vw, 5rem);
+            display: block;
+            animation: icGlow 5s ease-in-out infinite;
+            margin-bottom: 2px
+        }
+
+        @keyframes icGlow {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 8px rgba(212, 168, 85, .3))
+            }
+
+            50% {
+                filter: drop-shadow(0 0 28px rgba(212, 168, 85, .85))
+            }
+        }
+
+        .s2t {
+            font-size: clamp(1.55rem, 6.5vw, 3rem);
+            font-style: italic;
+            margin-bottom: 8px
+        }
+
+        .s2s {
+            font-size: clamp(.9rem, 3.5vw, 1.2rem);
+            margin-bottom: 26px
+        }
+
+        .chs {
+            display: flex;
+            gap: 11px;
+            flex-wrap: wrap;
+            justify-content: center
+        }
+
+        .flr {
+            font-size: clamp(1.7rem, 6.5vw, 3rem);
+            letter-spacing: 10px;
+            animation: flDrift 4.5s ease-in-out infinite;
+            margin-bottom: 2px
+        }
+
+        @keyframes flDrift {
+
+            0%,
+            100% {
+                transform: translate(0, 0)
+            }
+
+            50% {
+                transform: translate(0, -9px)
+            }
+        }
+
+        .s3t {
+            font-size: clamp(1.8rem, 7.5vw, 3.4rem);
+            margin-bottom: 12px
+        }
+
+        .s3p {
+            font-size: clamp(.9rem, 3.5vw, 1.18rem);
+            max-width: 420px;
+            margin-bottom: 14px
+        }
+
+        .hl {
+            width: 55px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #d4a855, transparent);
+            margin: 0 auto 22px
+        }
+
+        .hic {
+            font-size: clamp(3.2rem, 12vw, 6rem);
+            display: block;
+            animation: hbeat 1.65s infinite;
+            filter: drop-shadow(0 0 22px rgba(233, 30, 140, .52));
+            margin-bottom: 2px
+        }
+
+        @keyframes hbeat {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            12% {
+                transform: scale(1.14)
+            }
+
+            24% {
+                transform: scale(1)
+            }
+
+            36% {
+                transform: scale(1.07)
+            }
+
+            48% {
+                transform: scale(1)
+            }
+        }
+
+        .s4t {
+            font-size: clamp(1.45rem, 6vw, 2.8rem);
+            margin-bottom: 9px
+        }
+
+        .s4x {
+            font-size: clamp(.9rem, 3.5vw, 1.18rem);
+            max-width: 400px;
+            margin-bottom: 20px
+        }
+
+        .spr {
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            letter-spacing: 12px;
+            animation: sprA 2.3s ease-in-out infinite;
+            margin-bottom: 22px
+        }
+
+        @keyframes sprA {
+
+            0%,
+            100% {
+                opacity: .48
+            }
+
+            50% {
+                opacity: 1
+            }
+        }
+
+        .cic {
+            font-size: clamp(2.6rem, 10vw, 5rem);
+            display: block;
+            animation: cFloat 4.2s ease-in-out infinite;
+            margin-bottom: 2px
+        }
+
+        @keyframes cFloat {
+
+            0%,
+            100% {
+                transform: rotate(-5deg);
+                filter: drop-shadow(0 0 10px rgba(212, 168, 85, .38))
+            }
+
+            50% {
+                transform: rotate(5deg) scale(1.07);
+                filter: drop-shadow(0 0 28px rgba(212, 168, 85, .88))
+            }
+        }
+
+        .s5t {
+            font-size: clamp(1.6rem, 6vw, 3rem);
+            margin-bottom: 9px
+        }
+
+        .s5s {
+            font-size: clamp(.9rem, 3.5vw, 1.18rem);
+            max-width: 400px;
+            margin-bottom: 26px
+        }
+
+        /* ══ BUTTONS ══ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: #fff;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            min-height: 48px;
+            transition: transform .22s cubic-bezier(.22, 1, .36, 1), box-shadow .22s;
+            -webkit-user-select: none;
+            user-select: none;
+            touch-action: manipulation;
+            will-change: transform;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .16) 50%, transparent 62%);
+            transform: translateX(-100%) skewX(-15deg);
+            transition: transform .65s ease;
+        }
+
+        .btn:hover::before {
+            transform: translateX(150%) skewX(-15deg)
+        }
+
+        .btn:active {
+            transform: scale(.95) !important;
+            transition-duration: .1s
+        }
+
+        .bp {
+            font-size: clamp(.9rem, 3.5vw, 1.12rem);
+            padding: 0 42px;
+            background: linear-gradient(135deg, #b5124f, #e91e8c 55%, #c2185b);
+            box-shadow: 0 8px 26px rgba(233, 30, 140, .4)
+        }
+
+        .bf {
+            font-size: clamp(.95rem, 3.5vw, 1.18rem);
+            padding: 0 52px;
+            background: linear-gradient(135deg, #9c1245, #e91e8c 50%, #b5124f);
+            box-shadow: 0 8px 30px rgba(233, 30, 140, .5);
+            animation: bfPulse 2.9s ease-in-out infinite;
+        }
+
+        @keyframes bfPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 8px 30px rgba(233, 30, 140, .5)
+            }
+
+            50% {
+                box-shadow: 0 10px 40px rgba(233, 30, 140, .75)
+            }
+        }
+
+        .bg {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            padding: 0 26px;
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid rgba(249, 168, 212, .2);
+            color: rgba(249, 168, 212, .5)
+        }
+
+        .arr {
+            display: inline-block;
+            animation: arrB 1.4s ease-in-out infinite
+        }
+
+        @keyframes arrB {
+
+            0%,
+            100% {
+                transform: translate(0, 0)
+            }
+
+            50% {
+                transform: translate(5px, 0)
+            }
+        }
+
+        /* ══ S6 — INVITATION (now dark world) ══ */
+        #s6 {
+            background: radial-gradient(ellipse 80% 62% at 50% 50%, #260010, #0b0004 65%);
+            overflow-y: auto;
+            overflow-x: hidden;
+            justify-content: flex-start;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+            scrollbar-width: none;
+        }
+
+        .s6i {
+            width: 100%;
+            max-width: 660px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 10px
+        }
+
+        .hd {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(.88rem, 3.2vw, 1.2rem);
+            color: #f9a8d4;
+            letter-spacing: 5px;
+            margin-bottom: 9px;
+            opacity: 0.8
+        }
+
+        .hem {
+            font-size: clamp(1.7rem, 5.5vw, 2.6rem);
+            margin-bottom: 7px;
+            animation: hemB 2.3s ease-in-out infinite
+        }
+
+        @keyframes hemB {
+
+            0%,
+            100% {
+                transform: translate(0, 0)
+            }
+
+            50% {
+                transform: translate(0, -9px) scale(1.07)
+            }
+        }
+
+        .ht {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: clamp(1.6rem, 6.5vw, 3.4rem);
+            line-height: 1.14;
+            background: linear-gradient(135deg, #f9a8d4, #f0d080 30%, #e91e8c 65%, #f48fb1);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 4s linear infinite;
+            margin-bottom: 10px;
+        }
+
+        .hrule {
+            width: 90px;
+            height: 1.5px;
+            margin: 0 auto 12px;
+            background: linear-gradient(90deg, transparent, #f9a8d4 40%, #d4a855 60%, transparent)
+        }
+
+        .hs {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: clamp(.9rem, 3.2vw, 1.28rem);
+            color: rgba(255, 200, 220, 0.7);
+            margin-bottom: 26px
+        }
+
+        .cwp {
+            position: relative;
+            width: 100%;
+            margin-bottom: 18px
+        }
+
+        .stk {
+            position: absolute;
+            pointer-events: none;
+            z-index: 3;
+            font-size: clamp(1.4rem, 4.5vw, 2rem);
+            animation: stkF var(--d, 4s) ease-in-out infinite var(--dl, 0s)
+        }
+
+        @keyframes stkF {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(var(--r, 0deg))
+            }
+
+            50% {
+                transform: translateY(-9px) rotate(calc(var(--r, 0deg) + 5deg))
+            }
+        }
+
+        .gc {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 26px;
+            padding: clamp(22px, 5vw, 46px) clamp(18px, 5vw, 42px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .ch {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: clamp(.96rem, 3.8vw, 1.38rem);
+            color: #f9a8d4;
+            line-height: 1.4;
+            margin-bottom: 9px
+        }
+
+        .cg {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: clamp(.88rem, 3vw, 1.1rem);
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 2;
+            margin-bottom: 12px
+        }
+
+        .cr {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin: 12px 0;
+            color: #f0d080;
+            font-size: .76rem;
+            letter-spacing: 1.5px;
+            opacity: .73
+        }
+
+        .cr::before,
+        .cr::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(240, 208, 128, 0.3), transparent)
+        }
+
+        .ib {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(249, 168, 212, 0.2);
+            border-radius: 15px;
+            padding: 13px 18px;
+            margin: 12px 0
+        }
+
+        .ir {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(.86rem, 3vw, 1.06rem);
+            color: #fff;
+            line-height: 1.95
+        }
+
+        .ir a {
+            color: #f9a8d4;
+            text-decoration: none;
+            font-weight: 700
+        }
+
+        .cp {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: clamp(.86rem, 3vw, 1.08rem);
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 2.05;
+            margin: 12px 0
+        }
+
+        .cc {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: clamp(.96rem, 3.8vw, 1.28rem);
+            color: #f9a8d4;
+            line-height: 1.55;
+            margin-top: 12px
+        }
+
+        .cs {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.05rem, 3.8vw, 1.48rem);
+            color: #f0d080;
+            margin-top: 10px
+        }
+
+        /* ══ REVEAL S6 ══ */
+        #s6.rv-pre {
+            opacity: 0 !important;
+            transform: none !important;
+            pointer-events: none !important
+        }
+
+        .rv-hero,
+        .rv-card,
+        .rv-row,
+        .stk,
+        .rv-foot {
+            opacity: 0
+        }
+
+        #s6.rv-go .rv-hero {
+            animation: rvHero .85s .4s cubic-bezier(.22, 1, .36, 1) both
+        }
+
+        #s6.rv-go .rv-card {
+            animation: rvCard 1s .58s cubic-bezier(.16, 1, .3, 1) both
+        }
+
+        #s6.rv-go .rv-row {
+            animation: rvRow .55s calc(.88s + var(--i, 0) * .1s) ease both
+        }
+
+        #s6.rv-go .stk {
+            animation: rvRow .5s calc(.78s + var(--si, 0) * .06s) cubic-bezier(.34, 1.56, .64, 1) both
+        }
+
+        #s6.rv-go .rv-foot {
+            animation: rvFoot .85s 1.1s cubic-bezier(.22, 1, .36, 1) both
+        }
+
+        @keyframes rvHero {
+            from {
+                opacity: 0;
+                transform: scale(.88) translateY(24px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        @keyframes rvCard {
+            from {
+                opacity: 0;
+                transform: translateY(65px) scale(.91)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        @keyframes rvRow {
+            from {
+                opacity: 0;
+                transform: translateY(13px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        @keyframes rvFoot {
+            from {
+                opacity: 0;
+                transform: translateY(30px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        /* ══ PARTICLES ══ */
+        .fh {
+            position: fixed;
+            bottom: -55px;
+            left: var(--x, 50%);
+            font-size: var(--s, 16px);
+            pointer-events: none;
+            z-index: 3;
+            opacity: 0;
+            animation: fhUp var(--d, 8s) ease-in forwards
+        }
+
+        @keyframes fhUp {
+            0% {
+                opacity: 0;
+                transform: translateY(0)
+            }
+
+            8% {
+                opacity: .65
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-115vh) rotate(9deg)
+            }
+        }
+
+        .sp {
+            position: fixed;
+            left: var(--x, 50%);
+            top: var(--y, 50%);
+            font-size: var(--s, 13px);
+            pointer-events: none;
+            z-index: 3;
+            opacity: 0;
+            animation: spTw var(--d, 3s) ease-in-out var(--dl, 0s) infinite
+        }
+
+        @keyframes spTw {
+
+            0%,
+            100% {
+                opacity: 0
+            }
+
+            48%,
+            52% {
+                opacity: .6;
+                transform: scale(1.1) rotate(175deg)
+            }
+        }
+
+        @keyframes trailA {
+            0% {
+                opacity: .85;
+                transform: scale(.4)
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(1.3) translateY(-20px)
+            }
+        }
+
+        /* ══ RESPONSIVE ══ */
+        @media(max-width:374px) {
+            .gc {
+                padding: 16px 12px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="orb oa" aria-hidden="true"></div>
+    <div class="orb ob" aria-hidden="true"></div>
+    <div class="orb oc" aria-hidden="true"></div>
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <canvas id="iris" aria-hidden="true"></canvas>
+    <div id="dots"></div>
+    <button id="back" onclick="App.nav(-1)">← Артқа</button>
+
+    <!-- S1 — ENVELOPE & NAME -->
+    <section class="sc active" id="s1">
+        <div class="env-shell" id="envShell">
+            <div class="env-ring" onclick="App.focusNext()" role="button" tabindex="0">
+                <span class="pr"></span><span class="pr"></span><span class="pr"></span>
+                <span class="env-icon">💌</span>
+            </div>
+        </div>
+        <h1 class="td gold s1t kid" style="--di:.05s">8 наурызбен…</h1>
+        <p class="tb dim s1s kid" style="--di:.15s">Бізде сіз үшін ерекше бірдеңе бар 🌸</p>
+
+        <div class="name-input-container kid" style="--di:.25s">
+            <input type="text" id="user-name" placeholder="Атыңызды енгізіңіз" autofocus autocomplete="off">
+        </div>
+
+        <button class="btn bp kid" style="--di:.35s" onclick="App.nav(1)">
+            Ашу <span class="arr">→</span>
+        </button>
+    </section>
+
+    <!-- S2 -->
+    <section class="sc" id="s2">
+        <span class="oic kid" style="--di:.04s">🔮</span>
+        <h2 class="td rose s2t kid" style="--di:.14s">Сенімдісің бе?</h2>
+        <p class="tb dim s2s kid" style="--di:.24s">Бұл құттықтау тек ең әдемілер үшін жасалған…</p>
+        <div class="chs kid" style="--di:.34s">
+            <button class="btn bp" onclick="App.nav(1)">Иә, сенімдімін! 💖</button>
+            <button class="btn bg" id="noBtn" onclick="App.noTap()">Ой, ұяламын… 🙈</button>
+        </div>
+    </section>
+
+    <!-- S3 -->
+    <section class="sc" id="s3">
+        <span class="flr kid" style="--di:.04s">🌸 🌷 🌺</span>
+        <h2 class="ts rose s3t kid" style="--di:.14s">Көктемгі самал…</h2>
+        <p class="tb dim s3p kid" style="--di:.24s">Гүлдер жаңа ғана гүлдеп,<br>әлемді нәзіктік пен сұлулыққа толтырды.<br>Бірдеңе ғажайып болғалы тұр… ✨</p>
+        <div class="hl kid" style="--di:.34s"></div>
+        <button class="btn bp kid" style="--di:.42s" onclick="App.nav(1)">
+            Әрі қарай <span class="arr">→</span>
+        </button>
+    </section>
+
+    <!-- S4 -->
+    <section class="sc" id="s4">
+        <span class="hic kid" style="--di:.04s">💗</span>
+        <h2 class="td rose s4t kid" style="--di:.14s">Бар жүректен…</h2>
+        <p class="tb dim s4x kid" style="--di:.24s">Мен бұл сыйлыққа бар жанымды салдым.<br>Сіздің көктеміңіз жарқын болсын!
+            🌹</p>
+        <span class="spr kid" style="--di:.34s">✨ 💫 ⭐ 💫 ✨</span>
+        <button class="btn bp kid" style="--di:.42s" onclick="App.nav(1)">
+            Жетуге сәл қалды <span class="arr">→</span>
+        </button>
+    </section>
+
+    <!-- S5 -->
+    <section class="sc" id="s5">
+        <span class="cic kid" style="--di:.04s">👑</span>
+        <h2 class="td gold s5t kid" style="--di:.14s">Таң қалдыруға дайынсыңдар ма?</h2>
+        <p class="tb dim s5s kid" style="--di:.24s">Сиқырға соңғы қадам.<br>Мерекелік ашық хатты ашыңыз! 💌</p>
+        <button class="btn bf kid" style="--di:.34s" onclick="App.nav(1)">
+            Ашу 🌸 <span class="arr">→</span>
+        </button>
+    </section>
+
+    <!-- S6 — INVITATION -->
+    <section class="sc" id="s6">
+        <div class="s6i">
+            <div class="rv-hero">
+                <p class="hd">8 наурыз · 2026</p>
+                <div class="hem">🌸</div>
+                <h1 class="ht">Мерекемен, <span id="display-name">Аруым</span>! 🌸</h1>
+                <div class="hrule"></div>
+                <p class="hs">Сіздің жеке көктемгі құттықтауыңыз 💖</p>
+            </div>
+
+            <div class="cwp rv-card">
+                <span class="stk" style="--si:0;top:-19px;left:-12px;--d:3.7s;--r:-13deg">🌸</span>
+                <span class="stk" style="--si:1;top:-23px;left:22%;--d:4.3s;--r:4deg">🌷</span>
+                <span class="stk" style="--si:2;top:-17px;right:18%;--d:4s;--r:-7deg">💐</span>
+                <span class="stk" style="--si:3;top:-21px;right:-10px;--d:4.5s;--r:12deg">💖</span>
+                <span class="stk" style="--si:4;bottom:-15px;left:15%;--d:4.1s;--r:-9deg">🌺</span>
+
+                <article class="gc">
+                    <div class="ch rv-row" style="--i:0">🌸💐 Сүйкімді және әдемілер! 💐🌸</div>
+                    <p class="cg rv-row" style="--i:1">
+                        Халықаралық әйелдер күнімен құттықтаймыз! 💖✨<br><br>
+                        Өміріңізде әрқашан көктем болсын,<br>
+                        әр күн тек қуаныш пен күлкі әкелсін.<br>
+                        Бақытты, сүйікті және қарсы тұруға болмайтын болыңыз! 🎉🌷
+                    </p>
+                    <div class="cr rv-row" style="--i:2">🌸</div>
+                    <div class="ib rv-row" style="--i:3">
+                       
+                        <div class="ir"><span>💖</span><span>Сізге қамқорлықпен</span></div>
+                    </div>
+                    <div class="cr rv-row" style="--i:4">🌸</div>
+                    <p class="cp rv-row" style="--i:5">
+                        Бұл мереке сізге<br>
+                        тамаша көңіл-күй және жылу сыйласын. 💖<br>
+                        Жұлдыздардан жарқыраңыз! ✨
+                    </p>
+                    <p class="cc rv-row" style="--i:6">🌸💖 8 наурызбен! 💖🌸</p>
+                    <div class="cr rv-row" style="--i:7">🌷</div>
+                    <p class="cs rv-row" style="--i:8">✨ Құрметпен, Бекарыс ✨</p>
+                </article>
+            </div>
+
+            <footer class="fg rv-foot">
+                <p class="gt">Сіз — шабыт көзі ❤️</p>
+                <div class="gf">🌸 🌷 💖 🌺</div>
+            </footer>
+        </div>
+    </section>
+
+    <script>
+        const App = (() => {
+            'use strict';
+            const UA = navigator.userAgent;
+            const isMob = /Android|iPhone|iPad/i.test(UA) || window.innerWidth < 600;
+            const TOTAL = 6;
+            let cur = 0, busy = false;
+
+            const scenes = Array.from(document.querySelectorAll('.sc'));
+            const backEl = document.getElementById('back');
+            const dotsEl = document.getElementById('dots');
+            const nameInput = document.getElementById('user-name');
+            const displayName = document.getElementById('display-name');
+
+            const dots = Array.from({ length: TOTAL }, (_, i) => {
+                const d = document.createElement('div');
+                d.className = 'nd' + (i === 0 ? ' a' : '');
+                dotsEl.appendChild(d); return d;
+            });
+            const syncDots = () => dots.forEach((d, i) => d.className = 'nd' + (i < cur ? ' d' : '') + (i === cur ? ' a' : ''));
+
+            function enterKids(scene) {
+                scene.querySelectorAll('.kid').forEach(el => {
+                    el.classList.remove('entered');
+                    void el.offsetWidth;
+                    el.classList.add('entered');
+                });
+            }
+
+            function nav(dir) {
+                const target = cur + dir;
+                if (busy || target < 0 || target >= TOTAL) return;
+
+                if (dir > 0 && cur === 0 && !nameInput.value.trim()) {
+                    nameInput.style.borderColor = '#f9a8d4';
+                    nameInput.focus();
+                    return;
+                }
+
+                busy = true;
+                if (cur === TOTAL - 2 && target === TOTAL - 1) {
+                    displayName.textContent = nameInput.value.trim() || 'Аруым';
+                    doReveal(); return;
+                }
+
+                const from = scenes[cur], to = scenes[target];
+                from.classList.remove('active'); from.classList.add('exit');
+                to.classList.add('active'); enterKids(to);
+
+                cur = target; syncDots();
+                backEl.className = cur > 0 ? 'v' : '';
+                setTimeout(() => { from.classList.remove('exit'); busy = false; }, 620);
+            }
+
+            // Iris reveal logic from test.html
+            function runIris(cb) {
+                const iris = document.getElementById('iris'), ctx = iris.getContext('2d');
+                const W = window.innerWidth, H = window.innerHeight;
+                iris.width = W; iris.height = H; iris.style.display = 'block';
+                const cx = W * .5, cy = H * .44, maxR = Math.hypot(cx, cy) * 1.1, t0 = performance.now();
+
+                function frame(now) {
+                    const ms = now - t0;
+                    iris.style.opacity = ms < 60 ? ms / 60 : ms < 540 ? 1 : 1 - ((ms - 540) / 280);
+                    ctx.clearRect(0, 0, W, H);
+                    const r = Math.min(ms / 510, 1) * maxR;
+                    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = '#e41269'; ctx.fill();
+                    if (ms < 820) requestAnimationFrame(frame); else { iris.style.display = 'none'; cb(); }
+                }
+                requestAnimationFrame(frame);
+            }
+
+            function doReveal() {
+                const s5 = scenes[TOTAL - 2], s6 = scenes[TOTAL - 1];
+                s5.style.opacity = '0'; s6.classList.add('rv-pre', 'active');
+                setTimeout(() => {
+                    runIris(() => {
+                        s6.classList.remove('rv-pre'); s6.classList.add('rv-go');
+                        cur = TOTAL - 1; syncDots(); backEl.className = 'v'; busy = false;
+                    });
+                }, 60);
+            }
+
+            function noTap() {
+                const btn = document.getElementById('noBtn');
+                btn.textContent = 'Батыл болыңыз! 🌸';
+                setTimeout(() => { btn.textContent = 'Ой, тырысып көрейін 😊'; btn.onclick = () => nav(1); }, 1000);
+            }
+
+            // Particle system from test.html simplified
+            const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+            let W, H;
+            function res() { W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+            res(); window.onresize = res;
+            const petals = Array.from({ length: 30 }, () => ({
+                x: Math.random() * W, y: Math.random() * H, s: 15 + Math.random() * 15,
+                v: 0.5 + Math.random(), e: ['🌸', '🌷', '🌺'][Math.floor(Math.random() * 3)]
+            }));
+            function tick() {
+                ctx.clearRect(0, 0, W, H);
+                petals.forEach(p => {
+                    p.y += p.v; if (p.y > H) p.y = -20;
+                    ctx.font = p.s + 'px serif'; ctx.fillText(p.e, p.x, p.y);
+                });
+                requestAnimationFrame(tick);
+            }
+            tick();
+
+            enterKids(scenes[0]);
+            return { nav, noTap, focusNext: () => nameInput.focus() };
+        })();
+    </script>
+</body>
+
+</html>
